@@ -1,0 +1,13 @@
+// Página de venta de BauTruths en bautruthslab.com (Cloudflare Workers, solo
+// archivos estáticos, sin código). Se publica la carpeta bautruthslab/.
+// El resto del proyecto (la landing antigua de bautruths.github.io) no cambia.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bautruths-landing",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./bautruthslab" },
+  "routes": [
+    { "pattern": "bautruthslab.com", "custom_domain": true }
+  ],
+  "workers_dev": false
+}

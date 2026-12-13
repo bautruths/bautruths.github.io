@@ -1,0 +1,10 @@
+# Lo que antes estaba en bautruthslab.com sigue funcionando:
+# el panel del entrenador está ahora en panel.bautruthslab.com
+# y lo de los clientes en app.bautruthslab.com.
+/login          https://panel.bautruthslab.com/login 301
+/privacidad     https://app.bautruthslab.com/privacidad 301
+/aviso-legal    https://app.bautruthslab.com/aviso-legal 301
+/contacto       https://app.bautruthslab.com/contacto 301
+/alta           https://app.bautruthslab.com/alta 301
+/alta/*         https://app.bautruthslab.com/alta/:splat 301
+/entreno/*      https://app.bautruthslab.com/entreno/:splat 301
