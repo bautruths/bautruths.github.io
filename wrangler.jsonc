@@ -13,7 +13,9 @@
     { "type": "Text", "globs": ["**/*.html", "**/*.txt", "**/*.xml"], "fallthrough": false }
   ],
   "routes": [
-    { "pattern": "bautruthslab.com", "custom_domain": true }
+    { "pattern": "bautruthslab.com", "custom_domain": true },
+    // Con «www» también: worker.js lo lleva a la dirección sin www.
+    { "pattern": "www.bautruthslab.com", "custom_domain": true }
   ],
   "workers_dev": false
 }
