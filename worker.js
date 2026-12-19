@@ -74,7 +74,7 @@ const SEGURIDAD = {
 export default {
   async fetch(req) {
     const u = new URL(req.url);
-    if (u.hostname.startsWith("www.")) { u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
+    if (u.hostname.endsWith("bautruthslab.com") && (u.protocol === "http:" || u.hostname.startsWith("www."))) { u.protocol = "https:"; if (u.hostname.startsWith("www.")) u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
     const a = destino(u.pathname);
     if (a) return Response.redirect(a + u.search, 301);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405, headers: { Allow: "GET, HEAD", ...SEGURIDAD } });
