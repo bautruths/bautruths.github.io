@@ -9,7 +9,7 @@ import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, "bautruthslab")
-TIPOS = {".html": "text/html; charset=utf-8", ".webp": "image/webp", ".woff2": "font/woff2",
+TIPOS = {".html": "text/html; charset=utf-8", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".woff2": "font/woff2",
          ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8",
          ".xml": "application/xml; charset=utf-8"}
 
