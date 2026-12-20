@@ -3,7 +3,7 @@
 // redirecciones de las direcciones antiguas y las cabeceras de seguridad.
 // Si se añaden o quitan archivos: python3 scripts/generar-worker.py
 // Se publica sola al llegar un cambio a main (Cloudflare → Compilaciones).
-// La landing antigua de bautruths.github.io (archivos de la raíz) no cambia.
+// bautruths.github.io (archivos de la raíz) solo redirige a bautruthslab.com.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "bautruths-landing",
