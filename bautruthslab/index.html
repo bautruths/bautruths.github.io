@@ -220,6 +220,8 @@ details[open] summary{color:#96571f}
 @media(min-width:760px){.feats li{padding:26px 16px}.feats h3{font-size:18.5px;letter-spacing:-.03em;white-space:nowrap}}
 @media(min-width:760px) and (max-width:1099px){.feats{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){:root{interpolate-size:allow-keywords}details::details-content{height:0;opacity:0;overflow:clip;transition:height .3s,opacity .3s,content-visibility .3s allow-discrete}details[open]::details-content{height:auto;opacity:1}}
+/* preguntas: las ocho primeras y un botón (sin JavaScript, salen todas) */
+.faq.corta details:nth-of-type(n+9){display:none}.mas-p{display:block;margin:26px auto 0;padding:13px 24px;border:1px solid #d2d2d7;border-radius:99px;background:none;font:inherit;font-size:16px;font-weight:600;color:#1d1d1f;cursor:pointer}
 </style></head><body>
 <nav><span>BAUTRUTHS</span><a class="btn" data-wa data-sitio="nav" href="https://wa.me/34673658778?text=Hola%20Samuel%2C%20quiero%20empezar.%20Mi%20objetivo%20es%3A%20" target="_blank" rel="noopener">Empezar</a></nav>
 <main><header class="hero">
@@ -249,6 +251,7 @@ if(location.hostname==='bautruthslab.com'||location.hostname==='bautruths.github
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hasAttribute('data-wa'))contar('whatsapp-'+a.dataset.sitio);if(a&&a.id==='ver-video')contar('video')});
 (function(){var w=document.querySelector('.wa'),y=scrollY;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;w.classList.toggle('off',n>y&&n>80);y=n},{passive:true})})();
 </script><script>(function(){
+(function(){var f=document.querySelector('.faq'),n=f.querySelectorAll('details').length;if(n<11)return;f.classList.add('corta');var b=document.createElement('button');b.type='button';b.className='mas-p';b.textContent='Ver las '+n+' preguntas';b.onclick=function(){f.classList.remove('corta');b.remove();f.querySelectorAll('summary')[8].focus({preventScroll:true})};f.after(b)})();
 /* antes y después: cambia sola mientras se ve; al tocarla, manda quien mira */
 [].forEach.call(document.querySelectorAll('.ba'),function(n){var t,mano=false,solo=!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window;
  function sigue(){t=setTimeout(function(){n.classList.toggle('on');sigue()},n.classList.contains('on')?2600:1300)}
