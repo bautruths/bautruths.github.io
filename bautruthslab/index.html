@@ -424,6 +424,33 @@ footer b{font-family:B,"Arial Narrow",sans-serif;text-transform:uppercase;font-s
   text-transform:uppercase;color:var(--gris)}
 .leg a:hover{color:var(--cu)}
 
+
+/* ===================================================================
+   TERCERA VUELTA · lo que hacen los que mejor lo hacen
+   -------------------------------------------------------------------
+   Mirado de cerca: Tracksmith (ropa de correr) usa esquinas de 2 y 3
+   píxeles, nunca una tinta negra pura y dos tipografías contadas.
+   SATISFY construye media página con etiquetas en monoespaciada y
+   fotos a sangre, sin tarjetas. Ladder pone el titular encima de la
+   foto. Teenage Engineering numera cada casilla de su retícula.
+   De ahí salen dos cosas que aquí sí pegan: esquinas casi rectas y
+   la foto de portada a sangre en el móvil.
+   =================================================================== */
+
+/* --- esquinas casi rectas: lo redondo es de plantilla de aplicación --- */
+.btn{border-radius:3px}
+.card,.dos div,.dos a,.casos a,.nopara{border-radius:4px}
+.hv,.ba,.chats img,.cartel .yo2 picture{border-radius:3px}
+.tabs button{border-radius:4px}
+.ba span{border-radius:2px}
+.comp thead tr>:last-child{border-radius:4px 4px 0 0}
+.quotes figure{border-radius:0 4px 4px 0}
+
+/* --- en el móvil la foto de portada llega a los dos bordes --- */
+@media(max-width:899px){
+  .hv{width:calc(100% + 44px);margin-left:-22px;margin-right:-22px;border-radius:0}
+}
+
 /* CAPA-IDENTIDAD-FIN */
 
 </style>
