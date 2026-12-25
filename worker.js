@@ -13,25 +13,37 @@ import f6 from "./bautruthslab/compartir.jpg";
 import f7 from "./bautruthslab/favicon.ico";
 import f8 from "./bautruthslab/h0.avif";
 import f9 from "./bautruthslab/h0.webp";
-import f10 from "./bautruthslab/h1.webp";
-import f11 from "./bautruthslab/h2.webp";
-import f12 from "./bautruthslab/h3.webp";
-import f13 from "./bautruthslab/h4.webp";
-import f14 from "./bautruthslab/index.html";
-import f15 from "./bautruthslab/op1.webp";
-import f16 from "./bautruthslab/op2.webp";
-import f17 from "./bautruthslab/op3.webp";
-import f18 from "./bautruthslab/op4.webp";
-import f19 from "./bautruthslab/op6.webp";
-import f20 from "./bautruthslab/plex-mono-latin-600-normal.woff2";
-import f21 from "./bautruthslab/res1a.webp";
-import f22 from "./bautruthslab/res1b.webp";
-import f23 from "./bautruthslab/res2a.webp";
-import f24 from "./bautruthslab/res2b.webp";
-import f25 from "./bautruthslab/robots.txt";
-import f26 from "./bautruthslab/samuel.avif";
-import f27 from "./bautruthslab/samuel.webp";
-import f28 from "./bautruthslab/sitemap.xml";
+import f10 from "./bautruthslab/h1.avif";
+import f11 from "./bautruthslab/h1.webp";
+import f12 from "./bautruthslab/h2.avif";
+import f13 from "./bautruthslab/h2.webp";
+import f14 from "./bautruthslab/h3.avif";
+import f15 from "./bautruthslab/h3.webp";
+import f16 from "./bautruthslab/h4.avif";
+import f17 from "./bautruthslab/h4.webp";
+import f18 from "./bautruthslab/index.html";
+import f19 from "./bautruthslab/op1.avif";
+import f20 from "./bautruthslab/op1.webp";
+import f21 from "./bautruthslab/op2.avif";
+import f22 from "./bautruthslab/op2.webp";
+import f23 from "./bautruthslab/op3.webp";
+import f24 from "./bautruthslab/op4.avif";
+import f25 from "./bautruthslab/op4.webp";
+import f26 from "./bautruthslab/op6.avif";
+import f27 from "./bautruthslab/op6.webp";
+import f28 from "./bautruthslab/plex-mono-latin-600-normal.woff2";
+import f29 from "./bautruthslab/res1a.avif";
+import f30 from "./bautruthslab/res1a.webp";
+import f31 from "./bautruthslab/res1b.avif";
+import f32 from "./bautruthslab/res1b.webp";
+import f33 from "./bautruthslab/res2a.avif";
+import f34 from "./bautruthslab/res2a.webp";
+import f35 from "./bautruthslab/res2b.avif";
+import f36 from "./bautruthslab/res2b.webp";
+import f37 from "./bautruthslab/robots.txt";
+import f38 from "./bautruthslab/samuel.avif";
+import f39 from "./bautruthslab/samuel.webp";
+import f40 from "./bautruthslab/sitemap.xml";
 
 const ARCHIVOS = {
   "/apple-touch-icon.png": [f0, "image/png", "public, max-age=604800"],
@@ -44,25 +56,37 @@ const ARCHIVOS = {
   "/favicon.ico": [f7, "image/x-icon", "public, max-age=604800"],
   "/h0.avif": [f8, "image/avif", "public, max-age=604800"],
   "/h0.webp": [f9, "image/webp", "public, max-age=604800"],
-  "/h1.webp": [f10, "image/webp", "public, max-age=604800"],
-  "/h2.webp": [f11, "image/webp", "public, max-age=604800"],
-  "/h3.webp": [f12, "image/webp", "public, max-age=604800"],
-  "/h4.webp": [f13, "image/webp", "public, max-age=604800"],
-  "/": [f14, "text/html; charset=utf-8", "no-cache"],
-  "/op1.webp": [f15, "image/webp", "public, max-age=604800"],
-  "/op2.webp": [f16, "image/webp", "public, max-age=604800"],
-  "/op3.webp": [f17, "image/webp", "public, max-age=604800"],
-  "/op4.webp": [f18, "image/webp", "public, max-age=604800"],
-  "/op6.webp": [f19, "image/webp", "public, max-age=604800"],
-  "/plex-mono-latin-600-normal.woff2": [f20, "font/woff2", "public, max-age=31536000, immutable"],
-  "/res1a.webp": [f21, "image/webp", "public, max-age=604800"],
-  "/res1b.webp": [f22, "image/webp", "public, max-age=604800"],
-  "/res2a.webp": [f23, "image/webp", "public, max-age=604800"],
-  "/res2b.webp": [f24, "image/webp", "public, max-age=604800"],
-  "/robots.txt": [f25, "text/plain; charset=utf-8", "no-cache"],
-  "/samuel.avif": [f26, "image/avif", "public, max-age=604800"],
-  "/samuel.webp": [f27, "image/webp", "public, max-age=604800"],
-  "/sitemap.xml": [f28, "application/xml; charset=utf-8", "no-cache"],
+  "/h1.avif": [f10, "image/avif", "public, max-age=604800"],
+  "/h1.webp": [f11, "image/webp", "public, max-age=604800"],
+  "/h2.avif": [f12, "image/avif", "public, max-age=604800"],
+  "/h2.webp": [f13, "image/webp", "public, max-age=604800"],
+  "/h3.avif": [f14, "image/avif", "public, max-age=604800"],
+  "/h3.webp": [f15, "image/webp", "public, max-age=604800"],
+  "/h4.avif": [f16, "image/avif", "public, max-age=604800"],
+  "/h4.webp": [f17, "image/webp", "public, max-age=604800"],
+  "/": [f18, "text/html; charset=utf-8", "no-cache"],
+  "/op1.avif": [f19, "image/avif", "public, max-age=604800"],
+  "/op1.webp": [f20, "image/webp", "public, max-age=604800"],
+  "/op2.avif": [f21, "image/avif", "public, max-age=604800"],
+  "/op2.webp": [f22, "image/webp", "public, max-age=604800"],
+  "/op3.webp": [f23, "image/webp", "public, max-age=604800"],
+  "/op4.avif": [f24, "image/avif", "public, max-age=604800"],
+  "/op4.webp": [f25, "image/webp", "public, max-age=604800"],
+  "/op6.avif": [f26, "image/avif", "public, max-age=604800"],
+  "/op6.webp": [f27, "image/webp", "public, max-age=604800"],
+  "/plex-mono-latin-600-normal.woff2": [f28, "font/woff2", "public, max-age=31536000, immutable"],
+  "/res1a.avif": [f29, "image/avif", "public, max-age=604800"],
+  "/res1a.webp": [f30, "image/webp", "public, max-age=604800"],
+  "/res1b.avif": [f31, "image/avif", "public, max-age=604800"],
+  "/res1b.webp": [f32, "image/webp", "public, max-age=604800"],
+  "/res2a.avif": [f33, "image/avif", "public, max-age=604800"],
+  "/res2a.webp": [f34, "image/webp", "public, max-age=604800"],
+  "/res2b.avif": [f35, "image/avif", "public, max-age=604800"],
+  "/res2b.webp": [f36, "image/webp", "public, max-age=604800"],
+  "/robots.txt": [f37, "text/plain; charset=utf-8", "no-cache"],
+  "/samuel.avif": [f38, "image/avif", "public, max-age=604800"],
+  "/samuel.webp": [f39, "image/webp", "public, max-age=604800"],
+  "/sitemap.xml": [f40, "application/xml; charset=utf-8", "no-cache"],
 };
 
 // Lo que antes estaba en bautruthslab.com: el panel ahora está en
