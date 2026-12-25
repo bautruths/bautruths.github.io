@@ -243,7 +243,10 @@ details[open] summary{color:#96571f}
 .cartel .yo2 picture:before,.cartel .yo2 picture:after{display:none}.cartel .yo2 picture{border-radius:28px;overflow:hidden;background:radial-gradient(75% 60% at 50% 45%,rgba(224,140,74,.5),transparent),#0b0a09}.cartel .yo2 img{padding-top:26px;aspect-ratio:auto}
 @media(max-width:899px){.cartel .yo2 picture{max-width:460px}.cartel .yo2 img{width:min(88%,400px);margin:0 auto}.cartel .yo2 picture+div{margin-top:24px}}
 </style>
+
+
 <style>
+/* CAPA-IDENTIDAD-INICIO */
 
 @font-face{font-family:B;src:url(/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:B;src:url(/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -285,6 +288,7 @@ h3{font-size:clamp(23px,5.6vw,27px)}
 .sub{font-size:clamp(17px,4.3vw,20px);color:var(--gris);text-align:left;margin-left:0;margin-right:auto}
 .sec{text-align:left}
 .sec>h2,.sec>.sub,.sec>p{text-align:left;margin-left:0}
+.sec h2,.nopara,.nopara>.sub,.local h2{text-align:left}
 
 /* ---------- botones y barra ---------- */
 .btn{font-family:B,"Arial Narrow",sans-serif;border-radius:5px;text-transform:uppercase;
@@ -296,8 +300,9 @@ nav{font-family:B,"Arial Narrow",sans-serif;background:#fff;backdrop-filter:none
 
 /* ---------- esquinas y superficies ---------- */
 .hv,.ba,.chats img,.cartel .yo2 picture{border-radius:12px}
-.card,.dos div,.dos a,.casos a,.nopara{border-radius:10px;border:1px solid var(--linea);
+.card,.dos div,.dos a,.casos a{border-radius:10px;border:1px solid var(--linea);
   box-shadow:none;background:#fff}
+.nopara{border-radius:10px;border-color:var(--linea)}
 .soft{background:var(--surf)}
 .week i{background:#E7DFD5}
 .tabs button{border-radius:8px}
@@ -352,6 +357,74 @@ footer{color:var(--gris);border-top:1px solid var(--linea)}
 .cap,.note{color:var(--gris)}
 .casos p{color:var(--gris)}
 .casos .ghost{color:var(--cu)}
+
+
+/* ===================================================================
+   SEGUNDA VUELTA · cambiar el molde
+   -------------------------------------------------------------------
+   La ropa ya es suya. Esto cambia la forma: la página deja de ser una
+   pila de bloques centrados y se lee como un programa impreso —cada
+   tramo numerado y con su filete—, igual que una hoja de entrenamiento.
+   =================================================================== */
+
+/* --- cada sección, numerada y con filete a todo lo ancho --- */
+main{counter-reset:s}
+main>section{counter-increment:s;position:relative;border-top:1px solid var(--linea)}
+main>section::before{
+  content:counter(s,decimal-leading-zero);
+  position:absolute;top:26px;left:22px;
+  font-family:M,ui-monospace,monospace;font-size:11px;font-weight:600;
+  letter-spacing:.18em;color:var(--cu)}
+/* en los tramos oscuros, filete y número en claro */
+main>section.story,main>section.tacha,main>section.fin{border-top-color:rgba(255,255,255,.18)}
+main>section.story::before,main>section.tacha::before,main>section.fin::before{color:var(--cu-claro)}
+/* de 1040px para arriba el número se va al margen, como una anotación */
+@media(min-width:1040px){
+  main>section::before{top:40px;left:max(22px,calc(50vw - 600px))}
+}
+
+/* --- las preguntas: un índice, no un desplegable de ayuda --- */
+.faq{counter-reset:q}
+.faq details{counter-increment:q}
+.faq summary{display:grid;grid-template-columns:32px 1fr auto;gap:0 12px;align-items:baseline}
+.faq summary::before{content:counter(q,decimal-leading-zero);font-family:M,ui-monospace,monospace;
+  font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--cu)}
+.faq summary::after{font-size:21px;align-self:center}
+.faq details p{padding-left:44px}
+
+/* --- cifras que no bailan: aquí todo son kilos, semanas y euros --- */
+body{font-variant-numeric:tabular-nums}
+h1,h2,.price,.caso p b,.ba span{font-variant-numeric:lining-nums}
+
+/* --- que los titulares partan por donde tienen que partir --- */
+h1,h2,h3,.lead{text-wrap:balance}
+.sub,p{text-wrap:pretty}
+
+/* --- detalles de oficio --- */
+::selection{background:var(--cu);color:#fff}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--cu)}
+[id]{scroll-margin-top:74px}
+.cartel .yo2 picture{border-radius:12px}
+
+/* --- un hilo de cobre bajo la barra que avanza con la página --- */
+@supports (animation-timeline: scroll()){
+  nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+    background:var(--cu);transform-origin:0 50%;
+    animation:avance linear;animation-timeline:scroll(root block)}
+  @keyframes avance{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+
+/* --- el pie, como el colofón de un impreso: a la izquierda y con filete --- */
+footer{text-align:left;padding:34px 22px 110px;max-width:1160px;margin:0 auto;font-size:13px}
+footer b{font-family:B,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:23px;
+  letter-spacing:.01em;color:var(--tinta);margin-bottom:12px}
+.leg{justify-content:flex-start;gap:0 26px;border-top:1px solid var(--linea);margin-top:18px}
+.leg a{font-family:M,ui-monospace,monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gris)}
+.leg a:hover{color:var(--cu)}
+
+/* CAPA-IDENTIDAD-FIN */
 
 </style>
 </head><body>
