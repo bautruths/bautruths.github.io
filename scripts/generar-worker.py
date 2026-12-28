@@ -3,6 +3,7 @@
 
 Uso (desde la raíz del proyecto): python3 scripts/generar-worker.py
 Vuelve a ejecutarlo si añades o quitas archivos en bautruthslab/.
+Las paginas .html se sirven sin extension; index.html se sirve en «/».
 Los archivos van dentro del propio Worker (no como «assets» de Cloudflare).
 """
 import os
@@ -34,7 +35,13 @@ def main():
         if ext not in TIPOS:
             raise SystemExit("Tipo de archivo sin configurar: " + f)
         imp.append('import f%d from "./bautruthslab/%s";' % (i, f))
-        ruta = "/" if f == "index.html" else "/" + f
+        # Las paginas van sin .html en la direccion: /precio, no /precio.html.
+        if f == "index.html":
+            ruta = "/"
+        elif ext == ".html":
+            ruta = "/" + f[:-5]
+        else:
+            ruta = "/" + f
         mapa.append('  "%s": [f%d, "%s", "%s"],' % (ruta, i, TIPOS[ext], cache(ext)))
     js = CABECERA + "\n".join(imp) + "\n\nconst ARCHIVOS = {\n" + "\n".join(mapa) + "\n};\n" + RESTO
     with open(os.path.join(RAIZ, "worker.js"), "w") as fh:
