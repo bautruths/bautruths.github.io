@@ -45,6 +45,7 @@ import f38 from "./bautruthslab/robots.txt";
 import f39 from "./bautruthslab/samuel.avif";
 import f40 from "./bautruthslab/samuel.webp";
 import f41 from "./bautruthslab/sitemap.xml";
+import f42 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
 
 const ARCHIVOS = {
   "/apple-touch-icon.png": [f0, "image/png", "public, max-age=604800"],
@@ -89,6 +90,7 @@ const ARCHIVOS = {
   "/samuel.avif": [f39, "image/avif", "public, max-age=604800"],
   "/samuel.webp": [f40, "image/webp", "public, max-age=604800"],
   "/sitemap.xml": [f41, "application/xml; charset=utf-8", "no-cache"],
+  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f42, "text/html; charset=utf-8", "no-cache"],
 };
 
 // Lo que antes estaba en bautruthslab.com: el panel ahora está en
