@@ -23,29 +23,30 @@ import f16 from "./bautruthslab/h3.webp";
 import f17 from "./bautruthslab/h4.avif";
 import f18 from "./bautruthslab/h4.webp";
 import f19 from "./bautruthslab/index.html";
-import f20 from "./bautruthslab/op1.avif";
-import f21 from "./bautruthslab/op1.webp";
-import f22 from "./bautruthslab/op2.avif";
-import f23 from "./bautruthslab/op2.webp";
-import f24 from "./bautruthslab/op3.webp";
-import f25 from "./bautruthslab/op4.avif";
-import f26 from "./bautruthslab/op4.webp";
-import f27 from "./bautruthslab/op6.avif";
-import f28 from "./bautruthslab/op6.webp";
-import f29 from "./bautruthslab/plex-mono-latin-600-normal.woff2";
-import f30 from "./bautruthslab/res1a.avif";
-import f31 from "./bautruthslab/res1a.webp";
-import f32 from "./bautruthslab/res1b.avif";
-import f33 from "./bautruthslab/res1b.webp";
-import f34 from "./bautruthslab/res2a.avif";
-import f35 from "./bautruthslab/res2a.webp";
-import f36 from "./bautruthslab/res2b.avif";
-import f37 from "./bautruthslab/res2b.webp";
-import f38 from "./bautruthslab/robots.txt";
-import f39 from "./bautruthslab/samuel.avif";
-import f40 from "./bautruthslab/samuel.webp";
-import f41 from "./bautruthslab/sitemap.xml";
-import f42 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
+import f20 from "./bautruthslab/no-veo-resultados-en-el-gimnasio.html";
+import f21 from "./bautruthslab/op1.avif";
+import f22 from "./bautruthslab/op1.webp";
+import f23 from "./bautruthslab/op2.avif";
+import f24 from "./bautruthslab/op2.webp";
+import f25 from "./bautruthslab/op3.webp";
+import f26 from "./bautruthslab/op4.avif";
+import f27 from "./bautruthslab/op4.webp";
+import f28 from "./bautruthslab/op6.avif";
+import f29 from "./bautruthslab/op6.webp";
+import f30 from "./bautruthslab/plex-mono-latin-600-normal.woff2";
+import f31 from "./bautruthslab/res1a.avif";
+import f32 from "./bautruthslab/res1a.webp";
+import f33 from "./bautruthslab/res1b.avif";
+import f34 from "./bautruthslab/res1b.webp";
+import f35 from "./bautruthslab/res2a.avif";
+import f36 from "./bautruthslab/res2a.webp";
+import f37 from "./bautruthslab/res2b.avif";
+import f38 from "./bautruthslab/res2b.webp";
+import f39 from "./bautruthslab/robots.txt";
+import f40 from "./bautruthslab/samuel.avif";
+import f41 from "./bautruthslab/samuel.webp";
+import f42 from "./bautruthslab/sitemap.xml";
+import f43 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
 
 const ARCHIVOS = {
   "/apple-touch-icon.png": [f0, "image/png", "public, max-age=604800"],
@@ -68,29 +69,30 @@ const ARCHIVOS = {
   "/h4.avif": [f17, "image/avif", "public, max-age=604800"],
   "/h4.webp": [f18, "image/webp", "public, max-age=604800"],
   "/": [f19, "text/html; charset=utf-8", "no-cache"],
-  "/op1.avif": [f20, "image/avif", "public, max-age=604800"],
-  "/op1.webp": [f21, "image/webp", "public, max-age=604800"],
-  "/op2.avif": [f22, "image/avif", "public, max-age=604800"],
-  "/op2.webp": [f23, "image/webp", "public, max-age=604800"],
-  "/op3.webp": [f24, "image/webp", "public, max-age=604800"],
-  "/op4.avif": [f25, "image/avif", "public, max-age=604800"],
-  "/op4.webp": [f26, "image/webp", "public, max-age=604800"],
-  "/op6.avif": [f27, "image/avif", "public, max-age=604800"],
-  "/op6.webp": [f28, "image/webp", "public, max-age=604800"],
-  "/plex-mono-latin-600-normal.woff2": [f29, "font/woff2", "public, max-age=31536000, immutable"],
-  "/res1a.avif": [f30, "image/avif", "public, max-age=604800"],
-  "/res1a.webp": [f31, "image/webp", "public, max-age=604800"],
-  "/res1b.avif": [f32, "image/avif", "public, max-age=604800"],
-  "/res1b.webp": [f33, "image/webp", "public, max-age=604800"],
-  "/res2a.avif": [f34, "image/avif", "public, max-age=604800"],
-  "/res2a.webp": [f35, "image/webp", "public, max-age=604800"],
-  "/res2b.avif": [f36, "image/avif", "public, max-age=604800"],
-  "/res2b.webp": [f37, "image/webp", "public, max-age=604800"],
-  "/robots.txt": [f38, "text/plain; charset=utf-8", "no-cache"],
-  "/samuel.avif": [f39, "image/avif", "public, max-age=604800"],
-  "/samuel.webp": [f40, "image/webp", "public, max-age=604800"],
-  "/sitemap.xml": [f41, "application/xml; charset=utf-8", "no-cache"],
-  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f42, "text/html; charset=utf-8", "no-cache"],
+  "/no-veo-resultados-en-el-gimnasio": [f20, "text/html; charset=utf-8", "no-cache"],
+  "/op1.avif": [f21, "image/avif", "public, max-age=604800"],
+  "/op1.webp": [f22, "image/webp", "public, max-age=604800"],
+  "/op2.avif": [f23, "image/avif", "public, max-age=604800"],
+  "/op2.webp": [f24, "image/webp", "public, max-age=604800"],
+  "/op3.webp": [f25, "image/webp", "public, max-age=604800"],
+  "/op4.avif": [f26, "image/avif", "public, max-age=604800"],
+  "/op4.webp": [f27, "image/webp", "public, max-age=604800"],
+  "/op6.avif": [f28, "image/avif", "public, max-age=604800"],
+  "/op6.webp": [f29, "image/webp", "public, max-age=604800"],
+  "/plex-mono-latin-600-normal.woff2": [f30, "font/woff2", "public, max-age=31536000, immutable"],
+  "/res1a.avif": [f31, "image/avif", "public, max-age=604800"],
+  "/res1a.webp": [f32, "image/webp", "public, max-age=604800"],
+  "/res1b.avif": [f33, "image/avif", "public, max-age=604800"],
+  "/res1b.webp": [f34, "image/webp", "public, max-age=604800"],
+  "/res2a.avif": [f35, "image/avif", "public, max-age=604800"],
+  "/res2a.webp": [f36, "image/webp", "public, max-age=604800"],
+  "/res2b.avif": [f37, "image/avif", "public, max-age=604800"],
+  "/res2b.webp": [f38, "image/webp", "public, max-age=604800"],
+  "/robots.txt": [f39, "text/plain; charset=utf-8", "no-cache"],
+  "/samuel.avif": [f40, "image/avif", "public, max-age=604800"],
+  "/samuel.webp": [f41, "image/webp", "public, max-age=604800"],
+  "/sitemap.xml": [f42, "application/xml; charset=utf-8", "no-cache"],
+  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f43, "text/html; charset=utf-8", "no-cache"],
 };
 
 // Lo que antes estaba en bautruthslab.com: el panel ahora está en
