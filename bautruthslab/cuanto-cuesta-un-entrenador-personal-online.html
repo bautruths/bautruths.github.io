@@ -190,5 +190,31 @@ details p{margin-top:8px;color:#4A443E}
 ]}
 </script>
 
+<script>
+/* Medicion. La portada ya la tenia; estas cuatro no, asi que no se sabia ni
+   cuanta gente llega de Google ni si llega al final. Mismo servidor y mismo
+   dominio que la portada: solo cuenta en la web de verdad, nunca en local. */
+(function(){
+if(location.hostname!=="bautruthslab.com"&&location.hostname!=="bautruths.github.io")return;
+var P=[];
+function contar(n){var f=function(){window.goatcounter.count({path:location.pathname+" / "+n,title:n,event:true})};
+  (window.goatcounter&&window.goatcounter.count)?f():P.push(f)}
+var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";
+s.dataset.goatcounter="https://bautruths.goatcounter.com/count";
+s.onload=function(){P.splice(0).forEach(function(f){f()})};
+document.head.appendChild(s);
+/* Hasta donde leen. Son paginas largas: si nadie pasa del 25% el problema es
+   la entrada, y si leen entera y no pulsan, el problema es el remate. */
+var vistos={},hitos=[25,50,75,100];
+function mirar(){var d=document.documentElement,y=(d.scrollTop||document.body.scrollTop)+innerHeight,
+  t=d.scrollHeight,p=t>innerHeight?Math.round(y/t*100):100;
+  hitos.forEach(function(x){if(p>=x&&!vistos[x]){vistos[x]=1;contar("hasta-"+x)}})}
+addEventListener("scroll",function(){clearTimeout(window.__sd);window.__sd=setTimeout(mirar,250)},{passive:true});
+mirar();
+/* El salto a la portada: es la unica conversion que tiene esta pagina. */
+document.addEventListener("click",function(e){var a=e.target.closest("a");
+  if(a&&a.getAttribute("href")==="/")contar("a-portada")});
+})();
+</script>
 </body>
 </html>
