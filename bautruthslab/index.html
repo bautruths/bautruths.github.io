@@ -575,6 +575,21 @@ body div.masp{padding-bottom:34px}
    pone: alli empujaba el boton fuera de pantalla en portatiles. */
 h2 i.cur{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;
   text-transform:none;letter-spacing:-.005em;color:var(--cu);font-size:1.04em}
+
+/* ---------- que se lea en el movil, que es por donde entra casi todo ----------
+   Dos textos se quedaban cortos en pantalla pequena:
+
+   1) La linea del precio iba a 13 px. Es la que lleva los 59 EUR y los 30
+      minutos gratis, justo debajo del boton: de lo que mas pesa en la pagina
+      y de lo mas pequeno que habia.
+   2) Los pies de la barra de datos iban a 11,5 px, pensados para tres
+      columnas. En movil cada dato ocupa su linea entera y sobra sitio.
+
+   Solo en movil: en pantalla grande los tamanos de ahora estan bien. */
+@media(max-width:759px){
+  .precio-hero{font-size:15px;line-height:1.4}
+  .cifras span{font-size:13px}
+}
 </style></head><body>
 <nav><span class="marca"><svg class="tri" viewBox="-6 -6 112 100" fill="none" stroke="#B87333" stroke-width="3.2" stroke-linejoin="miter" stroke-linecap="square" aria-hidden="true"><path d="M50 0 L100 87 L0 87 Z"/><path d="M50 30.4 L75.9 75 L24.1 75 Z"/><path d="M50 0 V30.4 M0 87 L24.1 75 M100 87 L75.9 75"/></svg>BAUTRUTHS</span><a class="btn" data-wa data-sitio="nav" href="https://wa.me/34673658778?text=Hola%20Samuel%2C%20quiero%20empezar%20a%20entrenar%20contigo.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Empezar</a></nav>
 <main><header class="hero">
