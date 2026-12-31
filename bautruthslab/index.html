@@ -590,6 +590,16 @@ h2 i.cur{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weig
   .precio-hero{font-size:15px;line-height:1.4}
   .cifras span{font-size:13px}
 }
+
+/* En pantallas estrechas (320 px: iPhone SE de 2016, iPhone 5) la linea del
+   precio llega hasta debajo del boton flotante de WhatsApp, que esta fijo en
+   la esquina, y le tapa el final: justo donde pone "conmigo, gratis".
+   Medido: solapaban 50x37 px. Ya pasaba antes de subirle el cuerpo a 15 px.
+   Se le reserva el hueco del boton (56 px) mas su margen. A partir de 360 px
+   no hace falta: ahi el precio queda muy por encima del flotante. */
+@media(max-width:340px){
+  .precio-hero{padding-right:72px}
+}
 </style></head><body>
 <nav><span class="marca"><svg class="tri" viewBox="-6 -6 112 100" fill="none" stroke="#B87333" stroke-width="3.2" stroke-linejoin="miter" stroke-linecap="square" aria-hidden="true"><path d="M50 0 L100 87 L0 87 Z"/><path d="M50 30.4 L75.9 75 L24.1 75 Z"/><path d="M50 0 V30.4 M0 87 L24.1 75 M100 87 L75.9 75"/></svg>BAUTRUTHS</span><a class="btn" data-wa data-sitio="nav" href="https://wa.me/34673658778?text=Hola%20Samuel%2C%20quiero%20empezar%20a%20entrenar%20contigo.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Empezar</a></nav>
 <main><header class="hero">
