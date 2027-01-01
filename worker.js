@@ -23,31 +23,32 @@ import f16 from "./bautruthslab/h3.webp";
 import f17 from "./bautruthslab/h4.avif";
 import f18 from "./bautruthslab/h4.webp";
 import f19 from "./bautruthslab/index.html";
-import f20 from "./bautruthslab/merece-la-pena-un-entrenador-personal-online.html";
-import f21 from "./bautruthslab/no-veo-resultados-en-el-gimnasio.html";
-import f22 from "./bautruthslab/op1.avif";
-import f23 from "./bautruthslab/op1.webp";
-import f24 from "./bautruthslab/op2.avif";
-import f25 from "./bautruthslab/op2.webp";
-import f26 from "./bautruthslab/op3.webp";
-import f27 from "./bautruthslab/op4.avif";
-import f28 from "./bautruthslab/op4.webp";
-import f29 from "./bautruthslab/op6.avif";
-import f30 from "./bautruthslab/op6.webp";
-import f31 from "./bautruthslab/plex-mono-latin-600-normal.woff2";
-import f32 from "./bautruthslab/res1a.avif";
-import f33 from "./bautruthslab/res1a.webp";
-import f34 from "./bautruthslab/res1b.avif";
-import f35 from "./bautruthslab/res1b.webp";
-import f36 from "./bautruthslab/res2a.avif";
-import f37 from "./bautruthslab/res2a.webp";
-import f38 from "./bautruthslab/res2b.avif";
-import f39 from "./bautruthslab/res2b.webp";
-import f40 from "./bautruthslab/robots.txt";
-import f41 from "./bautruthslab/samuel.avif";
-import f42 from "./bautruthslab/samuel.webp";
-import f43 from "./bautruthslab/sitemap.xml";
-import f44 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
+import f20 from "./bautruthslab/llms.txt";
+import f21 from "./bautruthslab/merece-la-pena-un-entrenador-personal-online.html";
+import f22 from "./bautruthslab/no-veo-resultados-en-el-gimnasio.html";
+import f23 from "./bautruthslab/op1.avif";
+import f24 from "./bautruthslab/op1.webp";
+import f25 from "./bautruthslab/op2.avif";
+import f26 from "./bautruthslab/op2.webp";
+import f27 from "./bautruthslab/op3.webp";
+import f28 from "./bautruthslab/op4.avif";
+import f29 from "./bautruthslab/op4.webp";
+import f30 from "./bautruthslab/op6.avif";
+import f31 from "./bautruthslab/op6.webp";
+import f32 from "./bautruthslab/plex-mono-latin-600-normal.woff2";
+import f33 from "./bautruthslab/res1a.avif";
+import f34 from "./bautruthslab/res1a.webp";
+import f35 from "./bautruthslab/res1b.avif";
+import f36 from "./bautruthslab/res1b.webp";
+import f37 from "./bautruthslab/res2a.avif";
+import f38 from "./bautruthslab/res2a.webp";
+import f39 from "./bautruthslab/res2b.avif";
+import f40 from "./bautruthslab/res2b.webp";
+import f41 from "./bautruthslab/robots.txt";
+import f42 from "./bautruthslab/samuel.avif";
+import f43 from "./bautruthslab/samuel.webp";
+import f44 from "./bautruthslab/sitemap.xml";
+import f45 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
 
 const ARCHIVOS = {
   "/apple-touch-icon.png": [f0, "image/png", "public, max-age=604800"],
@@ -70,31 +71,32 @@ const ARCHIVOS = {
   "/h4.avif": [f17, "image/avif", "public, max-age=604800"],
   "/h4.webp": [f18, "image/webp", "public, max-age=604800"],
   "/": [f19, "text/html; charset=utf-8", "no-cache"],
-  "/merece-la-pena-un-entrenador-personal-online": [f20, "text/html; charset=utf-8", "no-cache"],
-  "/no-veo-resultados-en-el-gimnasio": [f21, "text/html; charset=utf-8", "no-cache"],
-  "/op1.avif": [f22, "image/avif", "public, max-age=604800"],
-  "/op1.webp": [f23, "image/webp", "public, max-age=604800"],
-  "/op2.avif": [f24, "image/avif", "public, max-age=604800"],
-  "/op2.webp": [f25, "image/webp", "public, max-age=604800"],
-  "/op3.webp": [f26, "image/webp", "public, max-age=604800"],
-  "/op4.avif": [f27, "image/avif", "public, max-age=604800"],
-  "/op4.webp": [f28, "image/webp", "public, max-age=604800"],
-  "/op6.avif": [f29, "image/avif", "public, max-age=604800"],
-  "/op6.webp": [f30, "image/webp", "public, max-age=604800"],
-  "/plex-mono-latin-600-normal.woff2": [f31, "font/woff2", "public, max-age=31536000, immutable"],
-  "/res1a.avif": [f32, "image/avif", "public, max-age=604800"],
-  "/res1a.webp": [f33, "image/webp", "public, max-age=604800"],
-  "/res1b.avif": [f34, "image/avif", "public, max-age=604800"],
-  "/res1b.webp": [f35, "image/webp", "public, max-age=604800"],
-  "/res2a.avif": [f36, "image/avif", "public, max-age=604800"],
-  "/res2a.webp": [f37, "image/webp", "public, max-age=604800"],
-  "/res2b.avif": [f38, "image/avif", "public, max-age=604800"],
-  "/res2b.webp": [f39, "image/webp", "public, max-age=604800"],
-  "/robots.txt": [f40, "text/plain; charset=utf-8", "no-cache"],
-  "/samuel.avif": [f41, "image/avif", "public, max-age=604800"],
-  "/samuel.webp": [f42, "image/webp", "public, max-age=604800"],
-  "/sitemap.xml": [f43, "application/xml; charset=utf-8", "no-cache"],
-  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f44, "text/html; charset=utf-8", "no-cache"],
+  "/llms.txt": [f20, "text/plain; charset=utf-8", "no-cache"],
+  "/merece-la-pena-un-entrenador-personal-online": [f21, "text/html; charset=utf-8", "no-cache"],
+  "/no-veo-resultados-en-el-gimnasio": [f22, "text/html; charset=utf-8", "no-cache"],
+  "/op1.avif": [f23, "image/avif", "public, max-age=604800"],
+  "/op1.webp": [f24, "image/webp", "public, max-age=604800"],
+  "/op2.avif": [f25, "image/avif", "public, max-age=604800"],
+  "/op2.webp": [f26, "image/webp", "public, max-age=604800"],
+  "/op3.webp": [f27, "image/webp", "public, max-age=604800"],
+  "/op4.avif": [f28, "image/avif", "public, max-age=604800"],
+  "/op4.webp": [f29, "image/webp", "public, max-age=604800"],
+  "/op6.avif": [f30, "image/avif", "public, max-age=604800"],
+  "/op6.webp": [f31, "image/webp", "public, max-age=604800"],
+  "/plex-mono-latin-600-normal.woff2": [f32, "font/woff2", "public, max-age=31536000, immutable"],
+  "/res1a.avif": [f33, "image/avif", "public, max-age=604800"],
+  "/res1a.webp": [f34, "image/webp", "public, max-age=604800"],
+  "/res1b.avif": [f35, "image/avif", "public, max-age=604800"],
+  "/res1b.webp": [f36, "image/webp", "public, max-age=604800"],
+  "/res2a.avif": [f37, "image/avif", "public, max-age=604800"],
+  "/res2a.webp": [f38, "image/webp", "public, max-age=604800"],
+  "/res2b.avif": [f39, "image/avif", "public, max-age=604800"],
+  "/res2b.webp": [f40, "image/webp", "public, max-age=604800"],
+  "/robots.txt": [f41, "text/plain; charset=utf-8", "no-cache"],
+  "/samuel.avif": [f42, "image/avif", "public, max-age=604800"],
+  "/samuel.webp": [f43, "image/webp", "public, max-age=604800"],
+  "/sitemap.xml": [f44, "application/xml; charset=utf-8", "no-cache"],
+  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f45, "text/html; charset=utf-8", "no-cache"],
 };
 
 // Lo que antes estaba en bautruthslab.com: el panel ahora está en
