@@ -327,12 +327,18 @@ function igEsHoraDeSaludar(env) {
 }
 
 async function igSaludar(env, m) {
-  if (!env.IG_SALUDO || !m || !m.sender || !m.sender.id) return;
+  if (!m || !m.sender || !m.sender.id) return;
   const quien = String(m.sender.id);
   if (quien === String(env.IG_ID)) return;               // lo mando el
   const msj = m.message;
   if (!msj || msj.is_echo || msj.is_deleted || msj.is_self) return;
-  if (!igEsHoraDeSaludar(env)) return;
+  // Meta dice si esta persona viene de un anuncio, y de cual. A un lead
+  // pagado se le contesta a cualquier hora: ha costado dinero traerlo.
+  const ref = msj.referral || m.referral;
+  const anuncio = ref && (ref.source === "ADS" || ref.ad_id) ? String(ref.ad_id || "si") : null;
+  const texto = anuncio ? (env.IG_SALUDO_ANUNCIO || env.IG_SALUDO) : env.IG_SALUDO;
+  if (!texto) return;
+  if (!anuncio && !igEsHoraDeSaludar(env)) return;
   // Una sola vez por persona en la vida. Si ya esta apuntada, silencio.
   if (!env.SUPA_URL || !env.SUPA_KEY) return;            // sin memoria no se arriesga a repetir
   let r;
@@ -341,7 +347,9 @@ async function igSaludar(env, m) {
       method: "POST",
       headers: { apikey: env.SUPA_KEY, Authorization: "Bearer " + env.SUPA_KEY,
         "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ persona: quien.slice(0, 60) }),
+      body: JSON.stringify({ persona: quien.slice(0, 60),
+        anuncio: anuncio ? anuncio.slice(0, 40) : null,
+        marca: ref && ref.ref ? String(ref.ref).slice(0, 40) : null }),
     });
   } catch { return; }
   if (r.status === 409 || !(r.status === 201 || r.status === 200 || r.status === 204)) return;
@@ -349,7 +357,7 @@ async function igSaludar(env, m) {
     await fetch("https://graph.instagram.com/v27.0/" + env.IG_ID + "/messages", {
       method: "POST",
       headers: { Authorization: "Bearer " + env.IG_TOKEN, "Content-Type": "application/json" },
-      body: JSON.stringify({ recipient: { id: quien }, message: { text: String(env.IG_SALUDO).slice(0, 900) } }),
+      body: JSON.stringify({ recipient: { id: quien }, message: { text: String(texto).slice(0, 900) } }),
     });
   } catch { /* si falla, no pasa nada: Samuel lo vera en su bandeja igual */ }
 }
