@@ -120,12 +120,41 @@ const SEGURIDAD = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
 };
 
+
+// Aviso a Meta de que alguien ha pulsado WhatsApp viniendo de un anuncio, para
+// que aprenda a quién enseñarlo. Se manda desde aquí, no desde el navegador:
+// así no hace falta ningún rastreador ni guardar nada en el móvil de nadie.
+// Lo único que viaja es la marca que Meta misma pone en el enlace del anuncio
+// (fbclid). Sin el número del píxel y su clave en el Worker, no hace nada.
+async function conversion(req, env) {
+  const vacio = new Response(null, { status: 204, headers: SEGURIDAD });
+  if (!env || !env.META_PIXEL || !env.META_TOKEN) return vacio;
+  const o = req.headers.get("Origin");
+  if (o && o !== "https://bautruthslab.com") return vacio;
+  let d;
+  try { d = await req.json(); } catch { return vacio; }
+  const id = String(d && d.fbclid || "");
+  if (!/^[A-Za-z0-9_-]{5,200}$/.test(id)) return vacio;
+  const seg = Math.floor(Date.now() / 1000);
+  const llego = Number(d.t);
+  const clic = Number.isFinite(llego) && llego > 16e11 && llego <= Date.now() ? Math.floor(llego / 1000) : seg;
+  const evento = String(d.id || "").slice(0, 64) || crypto.randomUUID();
+  const cuerpo = { data: [{ event_name: "Contact", event_time: seg, event_id: evento, action_source: "website",
+    event_source_url: "https://bautruthslab.com/", user_data: { fbc: "fb.1." + clic + "." + id } }] };
+  try {
+    await fetch("https://graph.facebook.com/v21.0/" + env.META_PIXEL + "/events?access_token=" + encodeURIComponent(env.META_TOKEN),
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+  } catch { /* si Meta falla, no se rompe nada */ }
+  return vacio;
+}
+
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const u = new URL(req.url);
     if (u.hostname.endsWith("bautruthslab.com") && (u.protocol === "http:" || u.hostname.startsWith("www."))) { u.protocol = "https:"; if (u.hostname.startsWith("www.")) u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
     const a = destino(u.pathname);
     if (a) return Response.redirect(a + u.search, 301);
+    if (u.pathname === "/c" && req.method === "POST") return conversion(req, env);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405, headers: { Allow: "GET, HEAD", ...SEGURIDAD } });
     const f = ARCHIVOS[u.pathname === "/index.html" ? "/" : u.pathname];
     if (!f) return new Response(req.method === "HEAD" ? null : NO_ESTA, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", ...SEGURIDAD } });
