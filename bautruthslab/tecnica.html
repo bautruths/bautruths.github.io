@@ -136,7 +136,7 @@ form .btn{background:#E0A06D;color:#14110F;flex:0 0 auto}
 <a class="v" href="https://youtube.com/shorts/9JabJ4NSSxQ" target="_blank" rel="noopener"><span class="im"><img src="/t-9JabJ4NSSxQ.webp" width="300" height="400" loading="lazy" decoding="async" alt="Plancha isométrica frontal"><span class="pl"><i></i></span></span><p>Plancha isométrica frontal</p></a>
 </div>
 
-<section class="correo">
+<section class="correo" id="sec" hidden>
 <h2>Te aviso cuando suba uno nuevo</h2>
 <p>Voy añadiendo ejercicios a esta página. Si quieres que te avise cuando haya nuevos, déjame tu correo. <b>Nada más.</b> Ni ofertas diarias ni publicidad de nadie.</p>
 <form id="f" novalidate>
@@ -182,6 +182,10 @@ document.addEventListener("click",function(e){var a=e.target.closest("a");
 /* Alta en la lista. Sin cookies: solo se manda el correo que la persona escribe. */
 (function(){
 var f=document.getElementById("f"),e=document.getElementById("e"),b=document.getElementById("b"),av=document.getElementById("av");
+var sec=document.getElementById("sec");
+/* Mientras el alta no este configurada en el servidor, ni se enseña: mas vale
+   no pedir un correo que pedirlo y perderlo. */
+fetch("/s",{method:"GET"}).then(function(r){if(r.status===200)sec.hidden=false}).catch(function(){});
 var q=new URLSearchParams(location.search);
 var origen=(q.get("a")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)
   ||(q.get("utm_content")==="link_in_bio"?"bio":q.has("fbclid")?"anuncio":

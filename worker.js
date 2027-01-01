@@ -233,6 +233,7 @@ export default {
     if (a) return Response.redirect(a + u.search, 301);
     if (u.pathname === "/c" && req.method === "POST") return conversion(req, env);
     if (u.pathname === "/s" && req.method === "POST") return suscribir(req, env);
+    if (u.pathname === "/s" && (req.method === "GET" || req.method === "HEAD")) return new Response(null, { status: (env && env.SUPA_URL && env.SUPA_KEY) ? 200 : 503, headers: { "Cache-Control": "no-store", ...SEGURIDAD } });
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405, headers: { Allow: "GET, HEAD", ...SEGURIDAD } });
     const f = ARCHIVOS[u.pathname === "/index.html" ? "/" : u.pathname];
     if (!f) return new Response(req.method === "HEAD" ? null : NO_ESTA, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", ...SEGURIDAD } });
