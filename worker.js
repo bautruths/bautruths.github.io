@@ -225,23 +225,6 @@ async function suscribir(req, env) {
   return fallo(502);
 }
 
-// Antes de ensenar el formulario de la lista, la pagina pregunta aqui si se
-// puede guardar de verdad. No basta con que las claves esten puestas: el 1 de
-// enero la tabla no existia, esto contesto que si, y se pidio un correo que se
-// perdio. Ahora se le pregunta a Supabase, sin leer ni escribir ningun dato.
-async function semaforo(env) {
-  const cab = { "Cache-Control": "no-store", ...SEGURIDAD };
-  if (!env || !env.SUPA_URL || !env.SUPA_KEY) return new Response(null, { status: 503, headers: cab });
-  let r;
-  try {
-    r = await fetch(env.SUPA_URL.replace(/[/]+$/, "") + "/rest/v1/suscriptores?select=email&limit=1", {
-      method: "HEAD",
-      headers: { apikey: env.SUPA_KEY, Authorization: "Bearer " + env.SUPA_KEY },
-    });
-  } catch { return new Response(null, { status: 503, headers: cab }); }
-  return new Response(null, { status: r.ok ? 200 : 503, headers: cab });
-}
-
 // Instagram: cuando alguien comenta una palabra en un reel, le llega por
 // privado el mensaje que Samuel tenga escrito para esa palabra. Es la via
 // oficial de Meta (respuesta privada a un comentario): un solo mensaje por
@@ -421,7 +404,7 @@ export default {
     if (u.pathname === "/c" && req.method === "POST") return conversion(req, env);
     if (u.pathname === "/s" && req.method === "POST") return suscribir(req, env);
     if (u.pathname === "/ig") return instagram(req, env, ctx, u);
-    if (u.pathname === "/s" && (req.method === "GET" || req.method === "HEAD")) return semaforo(env);
+    if (u.pathname === "/s" && (req.method === "GET" || req.method === "HEAD")) return new Response(null, { status: (env && env.SUPA_URL && env.SUPA_KEY) ? 200 : 503, headers: { "Cache-Control": "no-store", ...SEGURIDAD } });
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405, headers: { Allow: "GET, HEAD", ...SEGURIDAD } });
     const f = ARCHIVOS[u.pathname === "/index.html" ? "/" : u.pathname];
     if (!f) return new Response(req.method === "HEAD" ? null : NO_ESTA, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", ...SEGURIDAD } });
