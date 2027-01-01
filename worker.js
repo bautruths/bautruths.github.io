@@ -48,7 +48,30 @@ import f41 from "./bautruthslab/robots.txt";
 import f42 from "./bautruthslab/samuel.avif";
 import f43 from "./bautruthslab/samuel.webp";
 import f44 from "./bautruthslab/sitemap.xml";
-import f45 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
+import f45 from "./bautruthslab/t-1gT2UlTExXc.webp";
+import f46 from "./bautruthslab/t-3VHV8k9KXII.webp";
+import f47 from "./bautruthslab/t-4ZzGl9k8hNU.webp";
+import f48 from "./bautruthslab/t-9JabJ4NSSxQ.webp";
+import f49 from "./bautruthslab/t-FKD7gDKlbvY.webp";
+import f50 from "./bautruthslab/t-GKgQZoyXsmM.webp";
+import f51 from "./bautruthslab/t-JFkbMG7pGBw.webp";
+import f52 from "./bautruthslab/t-KGjQ-WekUu4.webp";
+import f53 from "./bautruthslab/t-KsPCb4jkELA.webp";
+import f54 from "./bautruthslab/t-OjB1m_5cXYU.webp";
+import f55 from "./bautruthslab/t-Phne_qrlqiM.webp";
+import f56 from "./bautruthslab/t-SqRiUm6BPbQ.webp";
+import f57 from "./bautruthslab/t-SztByMDnA-E.webp";
+import f58 from "./bautruthslab/t-VtghPUsNTKQ.webp";
+import f59 from "./bautruthslab/t-_3wBniRgxWk.webp";
+import f60 from "./bautruthslab/t-g3SM8dS1pVo.webp";
+import f61 from "./bautruthslab/t-jiRnsY03R7I.webp";
+import f62 from "./bautruthslab/t-mrp8qdIr3b8.webp";
+import f63 from "./bautruthslab/t-o0A_aRI3ypE.webp";
+import f64 from "./bautruthslab/t-uj5Zv6E7yys.webp";
+import f65 from "./bautruthslab/t-xQTom6TnMtY.webp";
+import f66 from "./bautruthslab/t-zW3Y0PvbQes.webp";
+import f67 from "./bautruthslab/tecnica.html";
+import f68 from "./bautruthslab/volver-al-gimnasio-despues-de-una-lumbalgia.html";
 
 const ARCHIVOS = {
   "/apple-touch-icon.png": [f0, "image/png", "public, max-age=604800"],
@@ -96,7 +119,30 @@ const ARCHIVOS = {
   "/samuel.avif": [f42, "image/avif", "public, max-age=604800"],
   "/samuel.webp": [f43, "image/webp", "public, max-age=604800"],
   "/sitemap.xml": [f44, "application/xml; charset=utf-8", "no-cache"],
-  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f45, "text/html; charset=utf-8", "no-cache"],
+  "/t-1gT2UlTExXc.webp": [f45, "image/webp", "public, max-age=604800"],
+  "/t-3VHV8k9KXII.webp": [f46, "image/webp", "public, max-age=604800"],
+  "/t-4ZzGl9k8hNU.webp": [f47, "image/webp", "public, max-age=604800"],
+  "/t-9JabJ4NSSxQ.webp": [f48, "image/webp", "public, max-age=604800"],
+  "/t-FKD7gDKlbvY.webp": [f49, "image/webp", "public, max-age=604800"],
+  "/t-GKgQZoyXsmM.webp": [f50, "image/webp", "public, max-age=604800"],
+  "/t-JFkbMG7pGBw.webp": [f51, "image/webp", "public, max-age=604800"],
+  "/t-KGjQ-WekUu4.webp": [f52, "image/webp", "public, max-age=604800"],
+  "/t-KsPCb4jkELA.webp": [f53, "image/webp", "public, max-age=604800"],
+  "/t-OjB1m_5cXYU.webp": [f54, "image/webp", "public, max-age=604800"],
+  "/t-Phne_qrlqiM.webp": [f55, "image/webp", "public, max-age=604800"],
+  "/t-SqRiUm6BPbQ.webp": [f56, "image/webp", "public, max-age=604800"],
+  "/t-SztByMDnA-E.webp": [f57, "image/webp", "public, max-age=604800"],
+  "/t-VtghPUsNTKQ.webp": [f58, "image/webp", "public, max-age=604800"],
+  "/t-_3wBniRgxWk.webp": [f59, "image/webp", "public, max-age=604800"],
+  "/t-g3SM8dS1pVo.webp": [f60, "image/webp", "public, max-age=604800"],
+  "/t-jiRnsY03R7I.webp": [f61, "image/webp", "public, max-age=604800"],
+  "/t-mrp8qdIr3b8.webp": [f62, "image/webp", "public, max-age=604800"],
+  "/t-o0A_aRI3ypE.webp": [f63, "image/webp", "public, max-age=604800"],
+  "/t-uj5Zv6E7yys.webp": [f64, "image/webp", "public, max-age=604800"],
+  "/t-xQTom6TnMtY.webp": [f65, "image/webp", "public, max-age=604800"],
+  "/t-zW3Y0PvbQes.webp": [f66, "image/webp", "public, max-age=604800"],
+  "/tecnica": [f67, "text/html; charset=utf-8", "no-cache"],
+  "/volver-al-gimnasio-despues-de-una-lumbalgia": [f68, "text/html; charset=utf-8", "no-cache"],
 };
 
 // Lo que antes estaba en bautruthslab.com: el panel ahora está en
@@ -148,6 +194,37 @@ async function conversion(req, env) {
   return vacio;
 }
 
+// Alta en la lista de correo. Lo unico que se guarda es el correo que la
+// persona escribe, de donde venia y en que pagina lo dejo. Va de aqui a
+// Supabase, nunca desde el navegador: asi la clave no viaja al movil de nadie
+// y no hace falta ninguna cookie. Sin SUPA_URL y SUPA_KEY puestas en el
+// Worker, contesta 503 y el formulario avisa de que no ha podido guardarlo.
+async function suscribir(req, env) {
+  const cab = { "Content-Type": "application/json; charset=utf-8", ...SEGURIDAD };
+  const fallo = (c) => new Response(JSON.stringify({ ok: false }), { status: c, headers: cab });
+  if (!env || !env.SUPA_URL || !env.SUPA_KEY) return fallo(503);
+  const o = req.headers.get("Origin");
+  if (o && o !== "https://bautruthslab.com") return fallo(403);
+  let d;
+  try { d = await req.json(); } catch { return fallo(400); }
+  const email = String((d && d.email) || "").trim().toLowerCase();
+  if (email.length < 6 || email.length > 254 || !/^[^ @]+@[^ @]+[.][^ @]{2,}$/.test(email)) return fallo(400);
+  const limpio = (v, n) => String(v || "").replace(/[^a-zA-Z0-9/_-]/g, "").slice(0, n) || null;
+  const fila = { email, origen: limpio(d.origen, 30), pagina: limpio(d.pagina, 60) };
+  let r;
+  try {
+    r = await fetch(env.SUPA_URL.replace(/[/]+$/, "") + "/rest/v1/suscriptores", {
+      method: "POST",
+      headers: { apikey: env.SUPA_KEY, Authorization: "Bearer " + env.SUPA_KEY,
+        "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(fila),
+    });
+  } catch { return fallo(502); }
+  if (r.status === 201 || r.status === 200 || r.status === 204) return new Response(null, { status: 204, headers: SEGURIDAD });
+  if (r.status === 409) return fallo(409);   // ese correo ya estaba
+  return fallo(502);
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
@@ -155,6 +232,7 @@ export default {
     const a = destino(u.pathname);
     if (a) return Response.redirect(a + u.search, 301);
     if (u.pathname === "/c" && req.method === "POST") return conversion(req, env);
+    if (u.pathname === "/s" && req.method === "POST") return suscribir(req, env);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405, headers: { Allow: "GET, HEAD", ...SEGURIDAD } });
     const f = ARCHIVOS[u.pathname === "/index.html" ? "/" : u.pathname];
     if (!f) return new Response(req.method === "HEAD" ? null : NO_ESTA, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", ...SEGURIDAD } });
