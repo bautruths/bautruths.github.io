@@ -633,6 +633,20 @@ var m=encodeURIComponent("\n\u2014 "+de);
 function marcar(){[].forEach.call(document.querySelectorAll('a[href*="wa.me/"]'),function(a){if(a.href.indexOf("text=")<0||a.dataset.vengoDe)return;a.dataset.vengoDe="1";a.href=a.href+m;});}
 document.readyState==="loading"?addEventListener("DOMContentLoaded",marcar):marcar();
 })();
+/* Si ha llegado desde un anuncio, al pulsar WhatsApp se le dice a Meta que
+   esa persona ha escrito, para que aprenda a quién enseñar el anuncio. Va al
+   propio servidor (/c), que es quien habla con Meta: aquí no hay rastreador
+   ni se guarda nada en el móvil. Solo viaja la marca que Meta pone en el
+   enlace, y únicamente al pulsar. */
+(function(){
+var fb=q.get("fbclid"),lleg=Date.now();
+if(!fb||!/^[A-Za-z0-9_-]{5,200}$/.test(fb))return;
+var ya=false;
+function avisar(){if(ya)return;ya=true;
+try{fetch("/c",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({fbclid:fb,t:lleg,id:(crypto.randomUUID&&crypto.randomUUID())||String(lleg)})}).catch(function(){});}catch(e){}}
+function enganchar(){[].forEach.call(document.querySelectorAll('a[href*="wa.me/"]'),function(a){if(a.dataset.avisa)return;a.dataset.avisa="1";a.addEventListener("click",avisar,{passive:true});});}
+document.readyState==="loading"?addEventListener("DOMContentLoaded",enganchar):enganchar();
+})();
 function contar(n,ev){var f=function(){window.goatcounter.count({path:O+' / '+n,title:n,event:ev!==false})};window.goatcounter&&window.goatcounter.count?f():P.push(f)}
 if(location.hostname==='bautruthslab.com'||location.hostname==='bautruths.github.io'){window.goatcounter={no_onload:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://bautruths.goatcounter.com/count';s.onload=function(){P.splice(0).forEach(function(f){f()})};document.head.appendChild(s);contar('visita',false);(function(){var vistos={},hitos=[25,50,75,100];var secs=[].map.call(document.querySelectorAll('[data-ver]'),function(e){var t=e.querySelector('h2')||e;return{n:e.dataset.ver,y:t.getBoundingClientRect().top+scrollY+t.offsetHeight*0.6,v:0}});function mirar(){var d=document.documentElement,y=(d.scrollTop||document.body.scrollTop)+innerHeight,t=d.scrollHeight,p=t>innerHeight?Math.round(y/t*100):100;hitos.forEach(function(x){if(p>=x&&!vistos[x]){vistos[x]=1;contar('hasta-'+x)}});secs.forEach(function(s){if(!s.v&&y>=s.y){s.v=1;contar('vio-'+s.n)}})}addEventListener('scroll',function(){clearTimeout(window.__sd);window.__sd=setTimeout(mirar,250)},{passive:true});mirar()})()}
 
