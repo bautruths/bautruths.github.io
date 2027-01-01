@@ -225,14 +225,127 @@ async function suscribir(req, env) {
   return fallo(502);
 }
 
+// Instagram: cuando alguien comenta una palabra en un reel, le llega por
+// privado el mensaje que Samuel tenga escrito para esa palabra. Es la via
+// oficial de Meta (respuesta privada a un comentario): un solo mensaje por
+// comentario y hasta 7 dias despues. No hace falta que esa persona haya
+// escrito antes. Los mensajes los escribe Samuel; aqui no se genera texto.
+// Sin IG_SECRET, IG_TOKEN, IG_ID e IG_REGLAS puestas en el Worker, no hace nada.
+
+// Quita tildes y signos para que "rutina!" y "RUTINA" valgan lo mismo.
+// Los acentos se quitan, no se cambian por un espacio: si no, "tecnica"
+// se partia en "te cnica" y no encajaba con nada. El rango se arma con
+// fromCharCode para no meter barras invertidas en esta cadena.
+const IG_TILDES = new RegExp("[" + String.fromCharCode(768) + "-" + String.fromCharCode(879) + "]", "g");
+function igLlano(t) {
+  return String(t || "").toLowerCase().normalize("NFD").replace(IG_TILDES, "")
+    .replace(/[^a-z0-9 ]+/g, " ").replace(/ +/g, " ").trim();
+}
+
+// La firma que manda Meta. Si no cuadra, el aviso no es suyo.
+async function igFirmaVale(crudo, firma, secreto) {
+  if (!firma || firma.slice(0, 7) !== "sha256=") return false;
+  const cod = new TextEncoder();
+  const k = await crypto.subtle.importKey("raw", cod.encode(secreto), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const s = await crypto.subtle.sign("HMAC", k, cod.encode(crudo));
+  const mio = "sha256=" + Array.from(new Uint8Array(s)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (mio.length !== firma.length) return false;
+  let d = 0;
+  for (let i = 0; i < mio.length; i++) d |= mio.charCodeAt(i) ^ firma.charCodeAt(i);
+  return d === 0;
+}
+
+// Las reglas: [{"p":["plan","rutina"],"m":"lo que le llega"}]. La primera que
+// encaje gana, asi que el orden importa. Busca la palabra entera, no un trozo.
+function igQueMando(texto, reglas) {
+  const t = " " + igLlano(texto) + " ";
+  for (const r of reglas) {
+    for (const p of (r.p || [])) {
+      const llana = igLlano(p);
+      if (llana && t.indexOf(" " + llana + " ") >= 0) return r.m || "";
+    }
+  }
+  return null;
+}
+
+// Deja constancia en Supabase. Sirve para dos cosas: que no se mande dos veces
+// el mismo comentario (Meta reintenta), y para saber que palabra funciona.
+async function igApunta(env, fila) {
+  if (!env.SUPA_URL || !env.SUPA_KEY) return true;  // sin base de datos, se manda igual
+  try {
+    const r = await fetch(env.SUPA_URL.replace(/[/]+$/, "") + "/rest/v1/ig_respondidos", {
+      method: "POST",
+      headers: { apikey: env.SUPA_KEY, Authorization: "Bearer " + env.SUPA_KEY,
+        "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(fila),
+    });
+    return r.status !== 409;   // 409 = ese comentario ya estaba respondido
+  } catch { return true; }
+}
+
+async function igResponder(env, aviso) {
+  const v = aviso && aviso.value;
+  if (!v || !v.id) return;
+  if (v.from && String(v.from.id) === String(env.IG_ID)) return;   // un comentario suyo, no
+  let reglas;
+  try { reglas = JSON.parse(env.IG_REGLAS); } catch { return; }
+  if (!Array.isArray(reglas)) return;
+  const texto = igQueMando(v.text, reglas);
+  if (!texto) return;
+  const nuevo = await igApunta(env, { comentario: String(v.id).slice(0, 80),
+    usuario: String((v.from && v.from.username) || "").slice(0, 40),
+    palabra: igLlano(v.text).slice(0, 120) });
+  if (!nuevo) return;
+  try {
+    await fetch("https://graph.instagram.com/v27.0/" + env.IG_ID + "/messages", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + env.IG_TOKEN, "Content-Type": "application/json" },
+      body: JSON.stringify({ recipient: { comment_id: String(v.id) }, message: { text: texto.slice(0, 900) } }),
+    });
+  } catch { /* si Instagram falla, ni se reintenta ni se rompe nada */ }
+}
+
+async function instagram(req, env, ctx, u) {
+  // Meta comprueba la direccion una vez, al darla de alta.
+  if (req.method === "GET" || req.method === "HEAD") {
+    const reto = u.searchParams.get("hub.challenge");
+    const vale = env && env.IG_VERIFY && u.searchParams.get("hub.mode") === "subscribe"
+      && u.searchParams.get("hub.verify_token") === env.IG_VERIFY;
+    return new Response(vale ? reto : null, { status: vale ? 200 : 403,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD } });
+  }
+  if (req.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST", ...SEGURIDAD } });
+  // A Meta se le contesta rapido siempre, o reintenta.
+  const ok = new Response("EVENT_RECEIVED", { status: 200, headers: SEGURIDAD });
+  if (!env || !env.IG_SECRET || !env.IG_TOKEN || !env.IG_ID || !env.IG_REGLAS) return ok;
+  const crudo = await req.text();
+  if (!(await igFirmaVale(crudo, req.headers.get("X-Hub-Signature-256"), env.IG_SECRET)))
+    return new Response(null, { status: 403, headers: SEGURIDAD });
+  let d;
+  try { d = JSON.parse(crudo); } catch { return ok; }
+  if (!d || d.object !== "instagram" || !Array.isArray(d.entry)) return ok;
+  const trabajo = [];
+  for (const e of d.entry) {
+    // Segun la configuracion, el aviso viene suelto en entry o dentro de changes.
+    const avisos = Array.isArray(e.changes) ? e.changes : (e.field ? [e] : []);
+    for (const a of avisos) if (a.field === "comments") trabajo.push(igResponder(env, a));
+  }
+  if (trabajo.length) {
+    const todo = Promise.all(trabajo);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(todo); else await todo;
+  }
+  return ok;
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.hostname.endsWith("bautruthslab.com") && (u.protocol === "http:" || u.hostname.startsWith("www."))) { u.protocol = "https:"; if (u.hostname.startsWith("www.")) u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
     const a = destino(u.pathname);
     if (a) return Response.redirect(a + u.search, 301);
     if (u.pathname === "/c" && req.method === "POST") return conversion(req, env);
     if (u.pathname === "/s" && req.method === "POST") return suscribir(req, env);
+    if (u.pathname === "/ig") return instagram(req, env, ctx, u);
     if (u.pathname === "/s" && (req.method === "GET" || req.method === "HEAD")) return new Response(null, { status: (env && env.SUPA_URL && env.SUPA_KEY) ? 200 : 503, headers: { "Cache-Control": "no-store", ...SEGURIDAD } });
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405, headers: { Allow: "GET, HEAD", ...SEGURIDAD } });
     const f = ARCHIVOS[u.pathname === "/index.html" ? "/" : u.pathname];
