@@ -305,6 +305,54 @@ async function igResponder(env, aviso) {
   } catch { /* si Instagram falla, ni se reintenta ni se rompe nada */ }
 }
 
+// Saludo a quien escribe por PRIMERA vez (un DM suyo, o una respuesta a una
+// historia). Instagram no avisa de los seguidores nuevos: esto es lo mas
+// parecido que existe y ademas llega a gente que ya ha dado un paso.
+// Solo salta fuera del horario de IG_HORARIO ("9-22"), para no pisar a Samuel
+// cuando puede contestar el. Sin IG_HORARIO e IG_SALUDO no salta nunca.
+function igEsHoraDeSaludar(env) {
+  const h = String(env.IG_HORARIO || "").split("-");
+  if (h.length !== 2) return false;
+  const desde = parseInt(h[0], 10), hasta = parseInt(h[1], 10);
+  if (!(desde >= 0 && desde <= 24 && hasta >= 0 && hasta <= 24)) return false;
+  let ahora;
+  try {
+    ahora = parseInt(new Intl.DateTimeFormat("es-ES",
+      { timeZone: "Europe/Madrid", hour: "numeric", hour12: false }).format(new Date()), 10);
+  } catch { return false; }
+  if (!(ahora >= 0 && ahora <= 23)) return false;
+  // Dentro de su horario contesta el; fuera, saluda la maquina.
+  const despierto = desde <= hasta ? (ahora >= desde && ahora < hasta) : (ahora >= desde || ahora < hasta);
+  return !despierto;
+}
+
+async function igSaludar(env, m) {
+  if (!env.IG_SALUDO || !m || !m.sender || !m.sender.id) return;
+  const quien = String(m.sender.id);
+  if (quien === String(env.IG_ID)) return;               // lo mando el
+  const msj = m.message;
+  if (!msj || msj.is_echo || msj.is_deleted || msj.is_self) return;
+  if (!igEsHoraDeSaludar(env)) return;
+  // Una sola vez por persona en la vida. Si ya esta apuntada, silencio.
+  if (!env.SUPA_URL || !env.SUPA_KEY) return;            // sin memoria no se arriesga a repetir
+  let r;
+  try {
+    r = await fetch(env.SUPA_URL.replace(/[/]+$/, "") + "/rest/v1/ig_saludados", {
+      method: "POST",
+      headers: { apikey: env.SUPA_KEY, Authorization: "Bearer " + env.SUPA_KEY,
+        "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ persona: quien.slice(0, 60) }),
+    });
+  } catch { return; }
+  if (r.status === 409 || !(r.status === 201 || r.status === 200 || r.status === 204)) return;
+  try {
+    await fetch("https://graph.instagram.com/v27.0/" + env.IG_ID + "/messages", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + env.IG_TOKEN, "Content-Type": "application/json" },
+      body: JSON.stringify({ recipient: { id: quien }, message: { text: String(env.IG_SALUDO).slice(0, 900) } }),
+    });
+  } catch { /* si falla, no pasa nada: Samuel lo vera en su bandeja igual */ }
+}
 async function instagram(req, env, ctx, u) {
   // Meta comprueba la direccion una vez, al darla de alta.
   if (req.method === "GET" || req.method === "HEAD") {
@@ -329,6 +377,8 @@ async function instagram(req, env, ctx, u) {
     // Segun la configuracion, el aviso viene suelto en entry o dentro de changes.
     const avisos = Array.isArray(e.changes) ? e.changes : (e.field ? [e] : []);
     for (const a of avisos) if (a.field === "comments") trabajo.push(igResponder(env, a));
+    // Los mensajes vienen en su propio array, no en changes.
+    if (Array.isArray(e.messaging)) for (const m of e.messaging) trabajo.push(igSaludar(env, m));
   }
   if (trabajo.length) {
     const todo = Promise.all(trabajo);
