@@ -58,8 +58,11 @@ def main():
     d = json.load(open(sys.argv[1], encoding="utf-8"))
     todas, total, media = d["reviews"], d["total_review_count"], d["average_rating"]
     s = original = open(PORTADA, encoding="utf-8").read()
-    antes = int(re.search(r'class="gtxt">(\d+) reseñas', s).group(1))
-    hasta = re.search(r'data-hasta="([^"]*)"', s).group(1)
+    antes = re.search(r'class="gtxt">(?:<b>)?(\d+)(?:</b>)? reseñas', s)
+    hasta = re.search(r'data-hasta="([^"]*)"', s)
+    if not antes or not hasta:
+        sys.exit("ERROR: la portada ha cambiado y no encuentro el total de reseñas. No se ha tocado nada.")
+    antes, hasta = int(antes.group(1)), hasta.group(1)
     # Una respuesta a medias de Google no puede vaciar la portada.
     if not todas or not 1 <= media <= 5 or total < antes - 2 or (not d.get("has_more") and len(todas) != total):
         sys.exit(f"ERROR: respuesta rara de Google (total {total}, recibidas {len(todas)}, antes {antes}). No se ha tocado nada.")
@@ -78,7 +81,10 @@ def main():
     s = cambia(r'(<div class="quotes gq"[^>]*>).*?(</div>)', "".join(tarjeta(r) for r in buenas[:CUANTAS]), s)
     s = cambia(r'(data-hasta=")[^"]*(")', todas[0]["create_time"], s)
     s = cambia(r'(<span class="gnum">)[^<]*(</span>)', f"{media:.1f}".replace(".", ","), s)
-    s = cambia(r'(class="gtxt">)\d+( reseñas)', str(total), s)
+    s = cambia(r'(class="gtxt">(?:<b>)?)\d+((?:</b>)? reseñas)', str(total), s)
+    # La barra de datos de arriba del todo: «5,0 ★ · en Google · 21 reseñas».
+    s = cambia(r"(<div><b>)\d,\d( ★</b><span>en Google · \d+ reseñas</span>)", f"{media:.1f}".replace(".", ","), s)
+    s = cambia(r"(<span>en Google · )\d+( reseñas</span>)", str(total), s)
     s = cambia(r"(>Leer las )\d+( reseñas en Google)", str(total), s)
     if s == original:
         return print("SIN CAMBIOS")
