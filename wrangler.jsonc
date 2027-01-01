@@ -9,6 +9,12 @@
   "name": "bautruths-landing",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
+  // Las variables y secretos se ponen en el panel de Cloudflare, no aqui: este
+  // repositorio es publico. Sin esto, cada despliegue las BORRABA todas, porque
+  // wrangler da por bueno lo que diga este fichero y aqui no hay ninguna. Paso
+  // el 01/01/2027: al publicar se cayeron la lista de correo y el webhook de
+  // Instagram. Con keep_vars las respeta y solo se tocan desde el panel.
+  "keep_vars": true,
   "rules": [
     { "type": "Data", "globs": ["**/*.webp", "**/*.avif", "**/*.jpg", "**/*.woff2", "**/*.png", "**/*.ico"], "fallthrough": false },
     { "type": "Text", "globs": ["**/*.html", "**/*.txt", "**/*.xml"], "fallthrough": false }
